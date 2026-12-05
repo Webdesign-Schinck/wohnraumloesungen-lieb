@@ -324,12 +324,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .band::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--sx,72%) var(--sy,28%),rgba(196,6,13,.3),transparent 66%);pointer-events:none}
 .band>.wrap{position:relative}
 @media (max-width:640px){.band{clip-path:inset(0 calc((1 - var(--bp))*2.5%) 0 calc((1 - var(--bp))*2.5%) round calc((1 - var(--bp))*40px))}}
-.js .band .fact.reveal{transform:perspective(900px) rotateX(40deg) translateY(36px);transform-origin:50% 100%}
-.js .band .fact.reveal.is-in{transform:none}
+.warum{--band-card:var(--card);--band-label-2:var(--label-2)}
+.js .band .fact.reveal,.js .warum .fact.reveal{transform:perspective(900px) rotateX(40deg) translateY(36px);transform-origin:50% 100%}
+.js .band .fact.reveal.is-in,.js .warum .fact.reveal.is-in{transform:none}
 .band .eyebrow,.dark .eyebrow{color:#fff}
 .band .eyebrow::before,.dark .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .band .lead{color:var(--band-label-2)}
-.ueber{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,6vw,84px);align-items:center;padding-bottom:clamp(56px,8vw,104px);margin-bottom:clamp(56px,8vw,104px);border-bottom:1px solid var(--band-sep)}
+.ueber{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,6vw,84px);align-items:center}
 .ueber__copy{display:grid;gap:16px}
 .ueber__copy p:not(.eyebrow):not(.lead){color:var(--band-label-2);font-size:1.04rem;line-height:1.62}
 .ueber__copy .ueber__claim{color:#fff!important;font-weight:700;font-size:1.16rem!important;letter-spacing:-.015em;padding-left:16px;border-left:4px solid var(--accent);margin-top:8px}
@@ -669,9 +670,9 @@ dialog p{color:var(--label-2);margin-bottom:20px}
       <div class="nav__links">
         <span class="nav__pill" aria-hidden="true"></span>
         <a href="#leistungen">Leistungen</a>
-        <a href="#ueber-uns">Über uns</a>
-        <a href="#ablauf">Ablauf</a>
         <a href="#ergebnisse">Ergebnisse</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#ueber-uns">Über uns</a>
         <a href="#fragen">Fragen</a>
       </div>
       <a class="btn btn--primary btn--sm nav__cta" href="#kontakt">Anfragen<span class="btn__arr" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
@@ -679,9 +680,9 @@ dialog p{color:var(--label-2);margin-bottom:20px}
     </nav>
     <div class="nav__sheet" id="menu">
       <a href="#leistungen">Leistungen <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
-      <a href="#ueber-uns">Über uns <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
-      <a href="#ablauf">Ablauf <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
       <a href="#ergebnisse">Ergebnisse <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
+      <a href="#ablauf">Ablauf <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
+      <a href="#ueber-uns">Über uns <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
       <a href="#fragen">Fragen <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
       <a href="#kontakt">Kontakt <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
     </div>
@@ -793,66 +794,6 @@ dialog p{color:var(--label-2);margin-bottom:20px}
   </div>
 </section>
 
-<section class="section band" id="ueber-uns">
-  <div class="wrap ueber">
-    <div class="ueber__copy reveal">
-      <p class="eyebrow">Über uns</p>
-      <h2 class="h2">Persönlich.<br>Zuverlässig.<br>Mit Leidenschaft für Ordnung.</h2>
-      <p class="lead">Hinter Wohnraumlösungen Lieb steht ein engagiertes Unternehmen aus München, das sich auf Entrümpelungen, Haushaltsauflösungen, Hausmeisterservice und Gebäudereinigung spezialisiert hat.</p>
-      <p>Unser Anspruch ist es, unseren Kunden die Arbeit abzunehmen und individuelle Lösungen zu schaffen: zuverlässig, sorgfältig und unkompliziert.</p>
-      <p>Ob kleine Arbeiten, komplette Haushaltsauflösungen oder regelmäßige Objektbetreuung: Wir kümmern uns persönlich um jedes Anliegen und legen großen Wert auf Qualität, Ehrlichkeit und Kundenzufriedenheit.</p>
-      <p>Neben unseren Kernleistungen übernehmen wir auch zahlreiche weitere Arbeiten und individuelle Aufgaben rund um Haus, Wohnung und Immobilie. Dabei richten wir uns flexibel nach den Wünschen unserer Kunden. Sprechen Sie uns einfach an, gemeinsam finden wir eine passende Lösung.</p>
-      <p class="ueber__claim">Platz schaffen, Werte erhalten, Sauberkeit erleben.</p>
-    </div>
-    <figure class="ueber__img reveal">
-      <img src="ueber-uns.webp" width="882" height="899" alt="Transporter von Wohnraumlösungen Lieb mit Firmenlogo vor der Münchner Frauenkirche" loading="lazy" decoding="async">
-    </figure>
-  </div>
-  <div class="wrap about" id="warum-wir">
-    <div class="about__copy reveal">
-      <p class="eyebrow">Warum wir</p>
-      <h2 class="h2">Darum Wohnraumlösungen Lieb.</h2>
-      <p class="lead">Ein Ansprechpartner, ein klares Angebot und ein Ergebnis, das Sie sehen. Ob Entrümpelung, Haushaltsauflösung, Reinigung oder Hausmeisterservice: Wir arbeiten schnell, sauber und zuverlässig.</p>
-    </div>
-    <ul class="about__grid" data-stagger>
-      <li class="fact reveal"><svg class="ico draw"><use href="#i-shield"/></svg><h3>Erfahren und zuverlässig</h3><p>Was vereinbart ist, wird gemacht.</p></li>
-      <li class="fact reveal"><svg class="ico draw"><use href="#i-euro"/></svg><h3>Faire, klare Preise</h3><p>Ein festes Angebot, bevor es losgeht.</p></li>
-      <li class="fact reveal"><svg class="ico draw"><use href="#i-lock"/></svg><h3>Diskret und respektvoll</h3><p>Gerade dann, wenn es persönlich wird.</p></li>
-      <li class="fact reveal"><svg class="ico draw"><use href="#i-clock"/></svg><h3>Kurzfristige Termine</h3><p>Oft auch dann möglich, wenn es eilt.</p></li>
-      <li class="fact reveal"><svg class="ico draw"><use href="#i-sparkles"/></svg><h3>Besenreine Übergabe</h3><p>Wir hinterlassen die Räume sauber und ordentlich.</p></li>
-      <li class="fact reveal"><svg class="ico draw"><use href="#i-truck"/></svg><h3>Fachgerechte Entsorgung</h3><p>Verwertbares wird weitergegeben, der Rest sauber entsorgt.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="ablauf">
-  <div class="wrap">
-    <div class="head head--center reveal">
-      <p class="eyebrow">So einfach geht's</p>
-      <h2 class="h2">In 3 Schritten zum Ergebnis.</h2>
-    </div>
-    <div class="steps-line" aria-hidden="true"><i></i></div>
-    <ol class="grid-3" data-stagger>
-      <li class="reveal"><div class="card step">
-        <span class="step__n" aria-hidden="true">01</span>
-        <h3>Kontakt aufnehmen</h3>
-        <p>Rufen Sie an oder schreiben Sie uns eine Nachricht. Wir besprechen Ihr Anliegen.</p>
-      </div></li>
-      <li class="reveal"><div class="card step">
-        <span class="step__n" aria-hidden="true">02</span>
-        <h3>Angebot erhalten</h3>
-        <p>Sie erhalten ein faires, transparentes Angebot. Kostenlos und unverbindlich.</p>
-      </div></li>
-      <li class="reveal"><div class="card step">
-        <span class="step__n" aria-hidden="true">03</span>
-        <h3>Wir legen los</h3>
-        <p>Zum vereinbarten Termin sind wir bei Ihnen und erledigen alles schnell, sauber und zuverlässig.</p>
-      </div></li>
-    </ol>
-    <div class="center reveal"><a class="btn btn--primary" href="#kontakt">Kostenlos anfragen<span class="btn__arr" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span></a></div>
-  </div>
-</section>
-
 <section class="section section--alt dark" id="ergebnisse">
   <div class="wrap">
     <div class="head reveal">
@@ -902,6 +843,52 @@ dialog p{color:var(--label-2);margin-bottom:20px}
   </div>
 </section>
 
+<section class="section warum" id="warum-wir">
+  <div class="wrap about">
+    <div class="about__copy reveal">
+      <p class="eyebrow">Warum wir</p>
+      <h2 class="h2">Darum Wohnraumlösungen Lieb.</h2>
+      <p class="lead">Ein Ansprechpartner, ein klares Angebot und ein Ergebnis, das Sie sehen. Ob Entrümpelung, Haushaltsauflösung, Reinigung oder Hausmeisterservice: Wir arbeiten schnell, sauber und zuverlässig.</p>
+    </div>
+    <ul class="about__grid" data-stagger>
+      <li class="fact reveal"><svg class="ico draw"><use href="#i-shield"/></svg><h3>Erfahren und zuverlässig</h3><p>Was vereinbart ist, wird gemacht.</p></li>
+      <li class="fact reveal"><svg class="ico draw"><use href="#i-euro"/></svg><h3>Faire, klare Preise</h3><p>Ein festes Angebot, bevor es losgeht.</p></li>
+      <li class="fact reveal"><svg class="ico draw"><use href="#i-lock"/></svg><h3>Diskret und respektvoll</h3><p>Gerade dann, wenn es persönlich wird.</p></li>
+      <li class="fact reveal"><svg class="ico draw"><use href="#i-clock"/></svg><h3>Kurzfristige Termine</h3><p>Oft auch dann möglich, wenn es eilt.</p></li>
+      <li class="fact reveal"><svg class="ico draw"><use href="#i-sparkles"/></svg><h3>Besenreine Übergabe</h3><p>Wir hinterlassen die Räume sauber und ordentlich.</p></li>
+      <li class="fact reveal"><svg class="ico draw"><use href="#i-truck"/></svg><h3>Fachgerechte Entsorgung</h3><p>Verwertbares wird weitergegeben, der Rest sauber entsorgt.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt dark" id="ablauf">
+  <div class="wrap">
+    <div class="head head--center reveal">
+      <p class="eyebrow">So einfach geht's</p>
+      <h2 class="h2">In 3 Schritten zum Ergebnis.</h2>
+    </div>
+    <div class="steps-line" aria-hidden="true"><i></i></div>
+    <ol class="grid-3" data-stagger>
+      <li class="reveal"><div class="card step">
+        <span class="step__n" aria-hidden="true">01</span>
+        <h3>Kontakt aufnehmen</h3>
+        <p>Rufen Sie an oder schreiben Sie uns eine Nachricht. Wir besprechen Ihr Anliegen.</p>
+      </div></li>
+      <li class="reveal"><div class="card step">
+        <span class="step__n" aria-hidden="true">02</span>
+        <h3>Angebot erhalten</h3>
+        <p>Sie erhalten ein faires, transparentes Angebot. Kostenlos und unverbindlich.</p>
+      </div></li>
+      <li class="reveal"><div class="card step">
+        <span class="step__n" aria-hidden="true">03</span>
+        <h3>Wir legen los</h3>
+        <p>Zum vereinbarten Termin sind wir bei Ihnen und erledigen alles schnell, sauber und zuverlässig.</p>
+      </div></li>
+    </ol>
+    <div class="center reveal"><a class="btn btn--primary" href="#kontakt">Kostenlos anfragen<span class="btn__arr" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span></a></div>
+  </div>
+</section>
+
 <section class="section" id="bewertungen">
   <div class="wrap">
     <div class="head reveal">
@@ -915,6 +902,23 @@ dialog p{color:var(--label-2);margin-bottom:20px}
       <li class="rev reveal"><span class="rev__tag">Beispiel</span><span class="rev__stars" role="img" aria-label="5 von 5 Sternen"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></span><p>Zuverlässig, freundlich und gründlich. Das Angebot war klar und es blieb auch dabei. Gerne wieder.</p><div class="rev__who"><span class="rev__av" aria-hidden="true">MM</span><span><strong>Max Müller</strong><small>Reinigung, Umland</small></span></div></li>
     </ul>
     <p class="draft-note reveal"><span><strong>Hinweis zum Entwurf:</strong> Das sind 3 Beispiele mit Musternamen, damit du siehst, wie der Bereich aussieht. Zum Start stehen hier deine echten Bewertungen.</span></p>
+  </div>
+</section>
+
+<section class="section band" id="ueber-uns">
+  <div class="wrap ueber">
+    <div class="ueber__copy reveal">
+      <p class="eyebrow">Über uns</p>
+      <h2 class="h2">Persönlich.<br>Zuverlässig.<br>Mit Leidenschaft für Ordnung.</h2>
+      <p class="lead">Hinter Wohnraumlösungen Lieb steht ein engagiertes Unternehmen aus München, das sich auf Entrümpelungen, Haushaltsauflösungen, Hausmeisterservice und Gebäudereinigung spezialisiert hat.</p>
+      <p>Unser Anspruch ist es, unseren Kunden die Arbeit abzunehmen und individuelle Lösungen zu schaffen: zuverlässig, sorgfältig und unkompliziert.</p>
+      <p>Ob kleine Arbeiten, komplette Haushaltsauflösungen oder regelmäßige Objektbetreuung: Wir kümmern uns persönlich um jedes Anliegen und legen großen Wert auf Qualität, Ehrlichkeit und Kundenzufriedenheit.</p>
+      <p>Neben unseren Kernleistungen übernehmen wir auch zahlreiche weitere Arbeiten und individuelle Aufgaben rund um Haus, Wohnung und Immobilie. Dabei richten wir uns flexibel nach den Wünschen unserer Kunden. Sprechen Sie uns einfach an, gemeinsam finden wir eine passende Lösung.</p>
+      <p class="ueber__claim">Platz schaffen, Werte erhalten, Sauberkeit erleben.</p>
+    </div>
+    <figure class="ueber__img reveal">
+      <img src="ueber-uns.webp" width="882" height="899" alt="Transporter von Wohnraumlösungen Lieb mit Firmenlogo vor der Münchner Frauenkirche" loading="lazy" decoding="async">
+    </figure>
   </div>
 </section>
 
@@ -1092,10 +1096,10 @@ dialog p{color:var(--label-2);margin-bottom:20px}
       <div>
         <h3>Service</h3>
         <ul>
-          <li><a href="#ueber-uns">Über uns</a></li>
-          <li><a href="#ablauf">Ablauf</a></li>
           <li><a href="#ergebnisse">Ergebnisse</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
           <li><a href="#bewertungen">Bewertungen</a></li>
+          <li><a href="#ueber-uns">Über uns</a></li>
           <li><a href="#fragen">Häufige Fragen</a></li>
           <li><a href="#kontakt">Anfrage stellen</a></li>
         </ul>
