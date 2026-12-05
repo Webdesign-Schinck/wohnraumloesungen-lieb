@@ -119,12 +119,19 @@ button,input,select,textarea{font:inherit;color:inherit}
   .nav__brand .nav__mark,.nav__brand span{display:none}
   .nav__brand .nav__logo{display:block;height:84px;width:auto;transition:transform .45s var(--ease)}
   .nav__links{gap:4px}
-  .nav__links a{min-height:50px;padding:0 20px;font-size:17px;font-weight:600;letter-spacing:-.015em}
+  .nav__links a{min-height:50px;padding:0 20px;font-size:17px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
   .nav__links a::after{content:"";position:absolute;left:20px;right:20px;bottom:9px;height:2.5px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left center;transition:transform .4s var(--ease)}
   .nav__links a[aria-current]::after{transform:scaleX(1)}
   .nav__pill{height:50px;margin-top:-25px}
   .nav__cta{min-height:56px;padding:0 12px 0 28px;gap:14px;font-size:17px;font-weight:700;box-shadow:0 10px 28px rgba(110,0,5,.55),inset 0 1px 0 rgba(255,255,255,.22)}
   .nav__cta .btn__arr{display:grid;width:34px;height:34px;margin-right:0}
+}
+@media (min-width:901px) and (max-width:1120px){
+  .nav__bar{padding:0 14px 0 24px;gap:8px}
+  .nav__links{gap:0}
+  .nav__links a{padding:0 11px;font-size:15.5px}
+  .nav__links a::after{left:11px;right:11px}
+  .nav__cta{padding:0 10px 0 20px;gap:10px;font-size:16px}
 }
 @media (min-width:901px) and (hover:hover){
   .nav__brand:hover .nav__logo{transform:scale(1.04)}
@@ -322,6 +329,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .band .eyebrow,.dark .eyebrow{color:#fff}
 .band .eyebrow::before,.dark .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .band .lead{color:var(--band-label-2)}
+.ueber{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,6vw,84px);align-items:center;padding-bottom:clamp(56px,8vw,104px);margin-bottom:clamp(56px,8vw,104px);border-bottom:1px solid var(--band-sep)}
+.ueber__copy{display:grid;gap:16px}
+.ueber__copy p:not(.eyebrow):not(.lead){color:var(--band-label-2);font-size:1.04rem;line-height:1.62}
+.ueber__copy .ueber__claim{color:#fff!important;font-weight:700;font-size:1.16rem!important;letter-spacing:-.015em;padding-left:16px;border-left:4px solid var(--accent);margin-top:8px}
+.ueber__img{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(110,0,5,.42);transition:transform .7s var(--ease),opacity .9s ease,filter .9s ease}
+.ueber__img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.ueber__img img{display:block;width:100%;height:auto;clip-path:polygon(31% 0,100% 0,100% 100%,0 100%,0 61%);transition:scale 1.1s var(--ease)}
+@media (hover:hover){.ueber__img:hover img{scale:1.045}}
+@media (max-width:900px){.ueber{grid-template-columns:minmax(0,1fr)}.ueber__img{max-width:520px}}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
 .about__copy{display:grid;gap:18px}
 .about__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -652,6 +668,7 @@ dialog p{color:var(--label-2);margin-bottom:20px}
       <div class="nav__links">
         <span class="nav__pill" aria-hidden="true"></span>
         <a href="../#leistungen">Leistungen</a>
+        <a href="../#ueber-uns">Über uns</a>
         <a href="../#ablauf">Ablauf</a>
         <a href="../#ergebnisse">Ergebnisse</a>
         <a href="../#fragen">Fragen</a>
@@ -661,6 +678,7 @@ dialog p{color:var(--label-2);margin-bottom:20px}
     </nav>
     <div class="nav__sheet" id="menu">
       <a href="../#leistungen">Leistungen <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
+      <a href="../#ueber-uns">Über uns <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
       <a href="../#ablauf">Ablauf <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
       <a href="../#ergebnisse">Ergebnisse <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
       <a href="../#fragen">Fragen <svg class="ico ico--sm"><use href="#i-chevron"/></svg></a>
@@ -737,6 +755,7 @@ dialog p{color:var(--label-2);margin-bottom:20px}
       <div>
         <h3>Service</h3>
         <ul>
+          <li><a href="../#ueber-uns">Über uns</a></li>
           <li><a href="../#ablauf">Ablauf</a></li>
           <li><a href="../#ergebnisse">Ergebnisse</a></li>
           <li><a href="../#bewertungen">Bewertungen</a></li>
@@ -1101,7 +1120,6 @@ dialog p{color:var(--label-2);margin-bottom:20px}
     card.style.setProperty('--ry',(x*24).toFixed(2)+'deg');
     card.style.setProperty('--rx',(-y*18).toFixed(2)+'deg');
     city.style.setProperty('--cx',(x*-20).toFixed(1)+'px');
-    city.style.setProperty('--cy',(sp*36).toFixed(1)+'px');
     requestAnimationFrame(loop);
   };
   if('IntersectionObserver' in window){
