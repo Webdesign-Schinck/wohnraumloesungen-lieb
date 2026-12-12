@@ -637,6 +637,14 @@ dialog p{color:var(--label-2);margin-bottom:20px}
 .legal__card p+p{margin-top:0}
 .legal__card .big{font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
 .legal .draft-note{margin:0 0 26px}
+/* PC: graue Flaechen kraeftiger */
+@media (min-width:901px),(hover:hover) and (pointer:fine){
+  :root{--bg-alt:#ececf0;--card:#ececf0;--label-2:#68686d;--hair:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .dark{--hair:0 0 0 0 transparent}
+  .card,.rev,.onreq,.chip,.warum .fact{box-shadow:var(--hair)}
+}
+@media (prefers-contrast:more){:root{--label-2:#424245}}
+@media (hover:hover){.tilt:hover,.rev:hover{box-shadow:var(--hair,0 0 0 0 transparent),var(--lift)}}
 </style>
 </head>
 <body>

@@ -652,6 +652,14 @@ dialog p{color:var(--label-2);margin-bottom:20px}
   .city__in{right:auto;left:calc(50% - var(--city-w)/2)}
 }
 @media (min-width:1200px){.hero--v2{padding-bottom:calc(var(--city-w)*.4712*.73 + 30px)}}
+/* PC: graue Flaechen kraeftiger */
+@media (min-width:901px),(hover:hover) and (pointer:fine){
+  :root{--bg-alt:#ececf0;--card:#ececf0;--label-2:#68686d;--hair:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .dark{--hair:0 0 0 0 transparent}
+  .card,.rev,.onreq,.chip,.warum .fact{box-shadow:var(--hair)}
+}
+@media (prefers-contrast:more){:root{--label-2:#424245}}
+@media (hover:hover){.tilt:hover,.rev:hover{box-shadow:var(--hair,0 0 0 0 transparent),var(--lift)}}
 </style>
 </head>
 <body>
